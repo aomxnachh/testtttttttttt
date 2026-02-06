@@ -1,0 +1,97 @@
+<style>
+  .detail-container {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  .detail-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  
+  .detail-header h2 {
+    color: #2d3748;
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+  
+  .user-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    margin-bottom: 30px;
+  }
+  
+  .user-info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .info-label {
+    font-weight: 600;
+    font-size: 1.1rem;
+    min-width: 100px;
+    opacity: 0.9;
+  }
+  
+  .info-value {
+    font-size: 1.2rem;
+    background: rgba(255,255,255,0.2);
+    padding: 10px 20px;
+    border-radius: 8px;
+    flex: 1;
+  }
+  
+  .actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+  }
+</style>
+
+<div class="detail-container">
+  <div class="detail-header">
+    <h2>👤 <%= title %></h2>
+  </div>
+  
+  <div class="user-card">
+    <div class="user-info">
+      <div class="info-item">
+        <span class="info-label">ID:</span>
+        <span class="info-value"><%= user.id %></span>
+      </div>
+      
+      <div class="info-item">
+        <span class="info-label">Name:</span>
+        <span class="info-value"><%= user.name %></span>
+      </div>
+      
+      <div class="info-item">
+        <span class="info-label">Email:</span>
+        <span class="info-value"><%= user.email %></span>
+      </div>
+      
+      <div class="info-item">
+        <span class="info-label">Age:</span>
+        <span class="info-value"><%= user.age %> years</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="actions">
+    <a href="/users/<%= user.id %>/edit" class="btn btn-success">Edit</a>
+    <a href="/users" class="btn btn-secondary">Back to List</a>
+    <form method="POST" action="/users/<%= user.id %>/delete" onsubmit="return confirm('Are you sure you want to delete this user?')" style="display: inline;">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+</div>
